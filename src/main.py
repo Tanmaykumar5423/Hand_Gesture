@@ -12,9 +12,22 @@ def main():
         raise RuntimeError("Could not open camera.")
 
     detector = GestureDetector()
-    last_scroll_time = 0.0
+    last_action_time = 0.0
+    is_alt_down = False
     scroll_delay = 0.25
+    shortcut_delay = 0.8
     scroll_amount = 200
+    volume_delay = 0.18
+    volume_step = 1
+
+    action_labels = {
+        "scroll_down": "Scrolling Down",
+        "scroll_up": "Scrolling Up",
+        "alt_tab": "Switching Windows",
+        "volume_up": "Volume Up",
+        "volume_down": "Volume Down",
+        "stop": "Stopped",
+    }
 
     try:
         while True:
@@ -26,18 +39,32 @@ def main():
             gesture, frame = detector.detect_gesture(frame)
 
             now = time.time()
-            if gesture == "scroll_down" and now - last_scroll_time >= scroll_delay:
+            if gesture == "scroll_down" and now - last_action_time >= scroll_delay:
                 pyautogui.scroll(-scroll_amount)
-                last_scroll_time = now
-            elif gesture == "scroll_up" and now - last_scroll_time >= scroll_delay:
+                last_action_time = now
+            elif gesture == "scroll_up" and now - last_action_time >= scroll_delay:
                 pyautogui.scroll(scroll_amount)
-                last_scroll_time = now
+                last_action_time = now
+            elif gesture == "alt_tab" and now - last_action_time >= shortcut_delay:
+                if not is_alt_down:
+                    pyautogui.keyDown("alt")
+                    is_alt_down = True
 
-            label = {
-                "scroll_down": "Scrolling Down",
-                "scroll_up": "Scrolling Up",
-                "stop": "Stopped",
-            }.get(gesture, gesture)
+                pyautogui.press("tab")
+                last_action_time = now
+            elif gesture == "volume_up" and now - last_action_time >= volume_delay:
+                for _ in range(volume_step):
+                    pyautogui.press("volumeup")
+                last_action_time = now
+            elif gesture == "volume_down" and now - last_action_time >= volume_delay:
+                for _ in range(volume_step):
+                    pyautogui.press("volumedown")
+                last_action_time = now
+            elif gesture != "alt_tab" and is_alt_down:
+                pyautogui.keyUp("alt")
+                is_alt_down = False
+
+            label = action_labels.get(gesture, gesture)
 
             cv2.putText(
                 frame,
