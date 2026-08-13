@@ -1,10 +1,14 @@
 # Hand Gesture Scroll
 
-This project utilizes OpenCV to detect hand gestures for controlling scrolling actions. The application recognizes specific hand gestures to perform scrolling actions: 
+This project uses OpenCV and MediaPipe to detect hand gestures and trigger basic desktop actions.
 
-- **Scroll Down**: When a fist is detected (closed hand).
-- **Stop Scrolling**: When an open hand is detected.
-- **Scroll Up**: When both hands are detected as fists (closed hands).
+Current gesture mapping:
+
+- **Thumbs up**: Scroll up
+- **Thumbs down**: Scroll down
+- **Three fingers up**: Volume up
+- **Four fingers up**: Volume down
+- **Victory sign**: Alt+Tab window switch
 
 ## Project Structure
 
@@ -40,17 +44,30 @@ hand-gesture-scroll
    python src/main.py
    ```
 
+If you are on Windows and want the exact interpreter used by this workspace, run:
+
+```
+C:/Users/dell/AppData/Local/Programs/Python/Python312/python.exe src/main.py
+```
+
 ## Usage
 
 - Ensure your camera is connected and accessible.
-- Run the application and follow the on-screen instructions to perform gestures.
-- Make sure to have good lighting for better gesture detection.
+- Keep your hand centered in the camera view for the most reliable detection.
+- The app sends keyboard and scroll events to the active window, so keep the target app focused.
+- Good lighting and a plain background improve detection quality.
+
+## Notes
+
+- The app runs in a continuous loop until you press `q` or close the window.
+- The hand model is downloaded automatically into `models/hand_landmarker.task` the first time you run the app.
 
 ## Dependencies
 
 - OpenCV
 - NumPy
-- Any other necessary libraries listed in `requirements.txt`.
+- MediaPipe
+- PyAutoGUI
 
 ## License
 
