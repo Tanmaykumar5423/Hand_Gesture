@@ -29,26 +29,25 @@ hand-gesture-scroll
 ## Setup Instructions
 
 1. Clone the repository:
-   ```
-   git clone <repository-url>
-   cd hand-gesture-scroll
+   ```bash
+   git clone https://github.com/Tanmaykumar5423/Hand_Gesture.git
+   cd Hand_Gesture
    ```
 
 2. Install the required dependencies:
-   ```
+   ```bash
    pip install -r requirements.txt
    ```
 
 3. Run the application:
-   ```
+   ```bash
    python src/main.py
    ```
 
-If you are on Windows and want the exact interpreter used by this workspace, run:
-
-```
-C:/Users/dell/AppData/Local/Programs/Python/Python312/python.exe src/main.py
-```
+4. Run the unit tests:
+   ```bash
+   python -m unittest discover tests
+   ```
 
 ## Usage
 
