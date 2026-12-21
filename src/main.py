@@ -93,6 +93,8 @@ def main():
             if cv2.waitKey(1) & 0xFF == ord("q"):
                 break
     finally:
+        if is_alt_down:
+            pyautogui.keyUp("alt")
         cap.release()
         cv2.destroyAllWindows()
 
